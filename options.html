@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkipPlay Extension — Options &amp; Diagnostics</title>
+  <style>
+    :root {
+      --bg: #070a12;
+      --card: #101625;
+      --surface: #161e32;
+      --border: #232d45;
+      --primary: #4759fc;
+      --mint: #22d3a7;
+      --danger: #ef4444;
+      --ink: #eef2f9;
+      --muted: #8a95ad;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(800px 420px at 15% 0%, rgba(71, 89, 252, 0.16), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 40px 20px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    .head { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 38px; height: 38px; border-radius: 11px; }
+    .brand h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px; font-weight: 700; color: var(--mint);
+      background: rgba(34, 211, 167, 0.12); border: 1px solid rgba(34, 211, 167, 0.35);
+      padding: 6px 11px; border-radius: 99px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .card h2 { font-size: 15px; font-weight: 700; }
+    .card .desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .form-row { display: flex; gap: 8px; }
+    input[type="text"] {
+      flex: 1; background: #0b0f1a; border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; color: #fff; font-size: 13px; outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--primary); }
+    .btn {
+      padding: 9px 14px; border-radius: 10px; border: none;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #3647ec; }
+    .btn-ghost { background: var(--surface); border: 1px solid var(--border); color: var(--ink); }
+    .btn-ghost:hover { border-color: var(--primary); }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+
+    .wl-list { display: flex; flex-direction: column; gap: 8px; }
+    .wl-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border);
+      font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .empty { font-size: 12.5px; color: var(--muted); padding: 10px 0; }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .toast { font-size: 12px; color: var(--mint); min-height: 18px; }
+    .bmc-card {
+      background: linear-gradient(135deg, rgba(255, 185, 92, 0.12), rgba(71, 89, 252, 0.12));
+      border: 1px solid rgba(255, 185, 92, 0.35);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .btn-amber {
+      background: #ffb95c;
+      color: #0b0f1a;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-amber:hover { background: #f5a63d; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div class="brand">
+        <img src="icons/SkipPlay-logo.svg" alt="SkipPlay" />
+        <div>
+          <h1>SkipPlay Pro Options</h1>
+          <p>100% local privacy engine · Zero cloud tracking</p>
+        </div>
+      </div>
+      <span class="badge" id="engineBadge">MV3 · 12 DNR Rules</span>
+    </header>
+
+    <section class="card">
+      <div>
+        <h2>Channel Whitelist (Support Creators)</h2>
+        <p class="desc">
+          Add YouTube channel handles (e.g. <code>@Fireship</code>) where SkipPlay should automatically pause ad-blocking while you watch their videos.
+        </p>
+      </div>
+      <div class="form-row">
+        <input id="channelInput" type="text" placeholder="Enter channel handle, e.g. @veritasium" />
+        <button id="addChannelBtn" class="btn btn-primary">Add Channel</button>
+      </div>
+      <div id="channelList" class="wl-list"></div>
+    </section>
+
+    <section class="card">
+      <div>
+        <h2>Local Data &amp; Telemetry Controls</h2>
+        <p class="desc">
+          All settings and ad-blocking counters are stored strictly inside your browser. Export your settings anytime or reset local counters.
+        </p>
+      </div>
+      <div class="actions-row">
+        <button id="exportBtn" class="btn btn-ghost">Export Settings JSON</button>
+        <button id="resetStatsBtn" class="btn btn-danger">Reset Blocked Counters</button>
+      </div>
+      <div id="statusToast" class="toast"></div>
+    </section>
+
+    <section class="bmc-card">
+      <div>
+        <h2 style="font-size:15px; font-weight:700; margin-bottom:4px;">Support Independent Development ☕</h2>
+        <p class="desc">
+          SkipPlay Extension is 100% free with zero tracking. If it saves you time every week, consider buying us a coffee.
+        </p>
+      </div>
+      <a
+        href="https://buymeacoffee.com/skipplay?utm_source=skipplay_ext&utm_medium=options"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-amber"
+      >
+        ☕ Buy Me a Coffee
+      </a>
+    </section>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

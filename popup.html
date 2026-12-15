@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkipPlay Pro — Kinetic Studio</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-shell">
+    <div class="popup-body">
+      <!-- Header: Brand + Master Power -->
+      <header class="p-header">
+        <div class="p-brand">
+          <img src="icons/SkipPlay-logo.svg" alt="SkipPlay" class="p-logo" />
+          <div class="p-brand-text">
+            <div class="p-title">
+              <span>SkipPlay</span>
+              <span class="p-pro-pill">FREE</span>
+            </div>
+            <div class="p-sub">DNR + MAIN Pruner · v2.0</div>
+          </div>
+        </div>
+        <button id="powerBtn" class="power-btn" title="Pause / Resume Protection" aria-label="Toggle protection">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M12 2v9" />
+            <path d="M6.4 5.6a8 8 0 1 0 11.2 0" />
+          </svg>
+        </button>
+      </header>
+
+      <!-- Active Tab Status Strip -->
+      <div id="contextStrip" class="context-strip">
+        <div class="ctx-left">
+          <span class="ctx-dot"></span>
+          <span id="ctxText">Active on YouTube</span>
+        </div>
+        <span id="ctxDomain" class="ctx-domain">youtube.com</span>
+      </div>
+
+      <!-- Telemetry Bento Grid -->
+      <section class="telemetry-grid" aria-label="Blocking statistics">
+        <div class="tele-card">
+          <div class="tele-label">Ads Blocked</div>
+          <div class="tele-val">
+            <span id="totalBlocked">0</span>
+            <span id="sessionDelta" class="tele-delta">+0</span>
+          </div>
+          <div class="tele-sub">Local counter · 0 tracking</div>
+        </div>
+        <div class="tele-card">
+          <div class="tele-label">Time Saved</div>
+          <div class="tele-val mint"><span id="timeSaved">0m</span></div>
+          <div class="tele-sub">~18s avg per ad</div>
+        </div>
+      </section>
+
+      <!-- Category Breakdown -->
+      <section class="breakdown" aria-label="Category breakdown">
+        <div class="bd-pill">
+          <div class="bd-num" id="cntVideo">0</div>
+          <div class="bd-name">Video Ads</div>
+        </div>
+        <div class="bd-pill">
+          <div class="bd-num" id="cntFeed">0</div>
+          <div class="bd-name">Feed Cards</div>
+        </div>
+        <div class="bd-pill">
+          <div class="bd-num" id="cntShorts">0</div>
+          <div class="bd-name">Shorts Cut</div>
+        </div>
+      </section>
+
+      <!-- 4 Core Controls -->
+      <section id="controlsBox" class="controls">
+        <div class="ctrl-row">
+          <div class="ctrl-left">
+            <div class="ctrl-ico">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="5 4 15 12 5 20 5 4" />
+                <line x1="19" y1="5" x2="19" y2="19" />
+              </svg>
+            </div>
+            <div>
+              <div class="ctrl-title">Auto-Skip Video Ads</div>
+              <div class="ctrl-desc">JSON prune + 0s mute fast-forward</div>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggleAutoSkip" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-left">
+            <div class="ctrl-ico mint">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div>
+              <div class="ctrl-title">Block Feed &amp; Masthead Ads</div>
+              <div class="ctrl-desc">Clean home, search &amp; sidebar promos</div>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggleFeedAds" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-left">
+            <div class="ctrl-ico amber">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <line x1="3" y1="3" x2="21" y2="21" />
+              </svg>
+            </div>
+            <div>
+              <div class="ctrl-title">Hide YouTube Shorts</div>
+              <div class="ctrl-desc">Remove Shorts shelves &amp; nav entries</div>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggleShorts" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-left">
+            <div class="ctrl-ico">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+            </div>
+            <div>
+              <div class="ctrl-title">1-Click SkipPlay Buttons</div>
+              <div class="ctrl-desc">Inline badges on cards &amp; watch bar</div>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggleButtons" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Quick Actions -->
+      <section class="actions">
+        <button id="openCurrentVideoBtn" class="btn btn-primary" style="display: none;">
+          ▶ Open Current Video in SkipPlay
+        </button>
+        <button id="goToYouTubeBtn" class="btn btn-yt" style="display: none;">
+          Open YouTube.com
+        </button>
+        <div class="btn-row">
+          <button id="openSiteBtn" class="btn btn-ghost">skipplay.app ↗</button>
+          <button id="openOptionsBtn" class="btn btn-ghost">Options ⚙</button>
+        </div>
+      </section>
+
+      <footer class="p-footer">
+        <a id="bmcSupportLink" href="https://buymeacoffee.com/skipplay?utm_source=skipplay_ext&utm_medium=popup" target="_blank" rel="noopener noreferrer" class="footer-bmc">☕ Buy Me a Coffee</a>
+        <span class="footer-accent" id="dnrStatus">DNR Rules: 12 Active</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+/* SkipPlay Extension — Demo 1 (Kinetic Studio) Precision YouTube Styles */
+
+/* ── 1. Inline Metadata Badge (Demo 1 Preferred Style) ── */
+.sp-card-delim {
+  display: inline-block;
+  margin: 0 3px;
+  color: var(--yt-spec-text-secondary, #8a95ad);
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+.sp-card-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 2px 7px !important;
+  border-radius: 6px !important;
+  background: rgba(71, 89, 252, 0.14) !important;
+  border: 1px solid rgba(71, 89, 252, 0.38) !important;
+  color: #4759fc !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  cursor: pointer !important;
+  vertical-align: middle !important;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease !important;
+  flex-shrink: 0 !important;
+}
+
+[dark] .sp-card-btn,
+html[dark] .sp-card-btn {
+  background: rgba(71, 89, 252, 0.22) !important;
+  border-color: rgba(71, 89, 252, 0.48) !important;
+  color: #b4beff !important;
+}
+
+.sp-card-btn:hover {
+  background: #4759fc !important;
+  border-color: #4759fc !important;
+  color: #ffffff !important;
+  transform: translateY(-0.5px);
+  box-shadow: 0 2px 10px rgba(71, 89, 252, 0.35);
+}
+
+.sp-card-btn-icon {
+  width: 12px !important;
+  height: 12px !important;
+  border-radius: 3px !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+/* ── 2. Watch Page Action Bar Pill (Demo 1) ── */
+.sp-watch-pill-wrap {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.sp-watch-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  height: 36px !important;
+  padding: 0 14px !important;
+  border-radius: 99px !important;
+  background: linear-gradient(135deg, rgba(71, 89, 252, 0.16), rgba(34, 211, 167, 0.14)) !important;
+  border: 1px solid rgba(71, 89, 252, 0.48) !important;
+  color: #3647ec !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  white-space: nowrap !important;
+}
+
+[dark] .sp-watch-pill,
+html[dark] .sp-watch-pill {
+  background: linear-gradient(135deg, rgba(71, 89, 252, 0.26), rgba(34, 211, 167, 0.18)) !important;
+  border-color: rgba(71, 89, 252, 0.58) !important;
+  color: #c7d0ff !important;
+}
+
+.sp-watch-pill:hover {
+  background: #4759fc !important;
+  border-color: #4759fc !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(71, 89, 252, 0.4);
+}
+
+.sp-watch-pill-icon {
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 4px !important;
+  display: block !important;
+}
+
+/* ── 3. Block Feed, Masthead, Sidebar & Search Ads ── */
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) ytd-rich-item-renderer:has(ytd-ad-slot-renderer),
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) ytd-rich-item-renderer:has(ytd-in-feed-ad-layout-renderer),
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) ytd-rich-item-renderer:has([aria-label*="Sponsored"]),
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) ytd-rich-item-renderer:has([aria-label*="赞助"]),
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) ytd-rich-item-renderer:has(.badge-shape-wiz--ad),
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) ytd-ad-slot-renderer,
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) ytd-in-feed-ad-layout-renderer,
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) #masthead-ad,
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) ytd-banner-promo-renderer,
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) ytd-statement-banner-renderer,
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) ytd-action-companion-ad-renderer,
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) ytd-promoted-sparkles-web-renderer,
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) ytd-promoted-video-renderer,
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) ytd-compact-promoted-video-renderer,
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) ytd-search-pyv-renderer,
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) #player-ads,
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) #watch7-sidebar-ads,
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) ytd-merch-shelf-renderer,
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) .ytp-ad-overlay-container,
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) .ytp-ad-message-container,
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) yt-lockup-view-model:has(.yt-lockup-metadata-view-model__ad-badge),
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) yt-lockup-view-model:has([aria-label*="Sponsored"]),
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) yt-lockup-view-model:has([aria-label*="赞助"]),
+html:not([data-skipplay-paused="true"]):not([data-skipplay-feed-ads="off"]) ytd-display-ad-renderer {
+  display: none !important;
+}
+
+/* ── 4. Complete YouTube Shorts Hiding (All Surfaces) ── */
+html:not([data-skipplay-paused="true"]):not([data-skipplay-shorts="off"]) ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html:not([data-skipplay-paused="true"]):not([data-skipplay-shorts="off"]) ytd-rich-section-renderer:has(a[href^="/shorts"]),
+html:not([data-skipplay-paused="true"]):not([data-skipplay-shorts="off"]) ytd-reel-shelf-renderer,
+html:not([data-skipplay-paused="true"]):not([data-skipplay-shorts="off"]) ytd-guide-entry-renderer:has(a[href^="/shorts"]),
+html:not([data-skipplay-paused="true"]):not([data-skipplay-shorts="off"]) ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html:not([data-skipplay-paused="true"]):not([data-skipplay-shorts="off"]) ytd-guide-entry-renderer:has(a[title="短视频"]),
+html:not([data-skipplay-paused="true"]):not([data-skipplay-shorts="off"]) ytd-mini-guide-entry-renderer[aria-label*="Shorts"],
+html:not([data-skipplay-paused="true"]):not([data-skipplay-shorts="off"]) ytd-mini-guide-entry-renderer[aria-label*="短视频"],
+html:not([data-skipplay-paused="true"]):not([data-skipplay-shorts="off"]) ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]),
+html:not([data-skipplay-paused="true"]):not([data-skipplay-shorts="off"]) ytd-rich-item-renderer:has(a[href*="/shorts/"]),
+html:not([data-skipplay-paused="true"]):not([data-skipplay-shorts="off"]) ytd-video-renderer:has(a[href*="/shorts/"]),
+html:not([data-skipplay-paused="true"]):not([data-skipplay-shorts="off"]) ytd-compact-video-renderer:has(a[href*="/shorts/"]),
+html:not([data-skipplay-paused="true"]):not([data-skipplay-shorts="off"]) yt-lockup-view-model:has(a[href*="/shorts/"]),
+html:not([data-skipplay-paused="true"]):not([data-skipplay-shorts="off"]) yt-tab-shape[tab-title="Shorts"],
+html:not([data-skipplay-paused="true"]):not([data-skipplay-shorts="off"]) yt-tab-shape[tab-title="短视频"],
+html:not([data-skipplay-paused="true"]):not([data-skipplay-shorts="off"]) tp-yt-paper-tab:has(a[href*="/shorts"]),
+html:not([data-skipplay-paused="true"]):not([data-skipplay-shorts="off"]) yt-chip-cloud-chip-renderer:has([title="Shorts"]),
+html:not([data-skipplay-paused="true"]):not([data-skipplay-shorts="off"]) ytd-guide-section-renderer:has(a[href*="/shorts"]) {
+  display: none !important;
+}
